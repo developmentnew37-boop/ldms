@@ -1,0 +1,30 @@
+.webhook-workspace .webhook-page-title {
+    font-family: var(--font-display, Georgia, serif);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.webhook-secret-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    word-break: break-all;
+}
+
+.webhook-events-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.webhook-events-table th,
+.webhook-events-table td {
+    padding: 0.7rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-rule, #d9cfc3) 80%, transparent);
+    vertical-align: top;
+}
+
+.webhook-events-table th {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft, #5c534c);
+}

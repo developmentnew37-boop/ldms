@@ -1,0 +1,382 @@
+.domain-workspace :is(button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--admin-focus, var(--color-logo));
+    outline-offset: 3px;
+}
+
+.domain-workspace button {
+    cursor: pointer;
+}
+
+.domain-workspace button:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.domain-workspace svg {
+    stroke-width: 1.75;
+}
+
+.domain-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    padding: .625rem 1rem;
+    border: 1px solid var(--admin-border, #e5e5e5);
+    border-radius: .5rem;
+    background: var(--admin-surface, white);
+    color: var(--color-ink);
+    font-size: .875rem;
+    font-weight: 500;
+    transition: background-color 150ms;
+}
+
+.domain-button svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.domain-button:hover {
+    background: var(--admin-raised, #fafafa);
+}
+
+.domain-button-primary {
+    background: var(--color-logo);
+    border-color: var(--color-logo);
+    color: white;
+}
+
+.domain-button-primary:hover {
+    background: #e73e0f;
+}
+
+.domain-button-danger {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: white;
+}
+
+.domain-button-danger:hover {
+    background: #991b1b;
+}
+
+.domain-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .375rem;
+    color: var(--color-ink-soft);
+}
+
+.domain-icon-button svg {
+    display: block;
+}
+
+.domain-icon-button:hover, .domain-edit:hover {
+    background: var(--admin-raised, #f5f5f5);
+    color: var(--color-ink);
+}
+
+.domain-icon-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.domain-icon-button:disabled:hover {
+    background: transparent;
+    color: var(--color-ink-soft);
+}
+
+.domain-delete-action:hover {
+    background: var(--admin-danger-soft, #fef2f2);
+    color: var(--admin-danger, #b91c1c);
+}
+
+.domain-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem .5rem;
+    border-radius: .375rem;
+    font-size: .75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.domain-search, .domain-select {
+    border: 1px solid var(--admin-border, #e5e5e5);
+    border-radius: .5rem;
+    background: var(--admin-surface, white);
+    color: var(--color-ink-soft);
+    font-size: .8125rem;
+}
+
+.domain-search {
+    width: 100%;
+    height: 2.5rem;
+    padding: .5rem .75rem .5rem 2.25rem;
+}
+
+.domain-select {
+    height: 2.5rem;
+    min-width: 0;
+    padding: .5rem 2rem .5rem .75rem;
+    line-height: 1.25;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23737373' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .625rem center;
+    background-size: .875rem;
+}
+
+.domain-table thead {
+    background: var(--admin-raised, #fafafa);
+    color: var(--color-ink-soft);
+}
+
+.domain-table th, .domain-table td {
+    padding: 1.125rem 1.25rem;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.domain-table thead th {
+    border-block: 1px solid var(--admin-border, #e5e5e5);
+    padding-block: .75rem;
+    font-size: .75rem;
+    font-weight: 500;
+}
+
+.domain-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.domain-sort svg {
+    color: var(--admin-muted, #a3a3a3);
+}
+
+.domain-table tbody tr + tr > * {
+    border-top: 1px solid var(--admin-border, #f0efed);
+}
+
+.domain-table tbody tr {
+    transition: background-color 180ms;
+}
+
+.domain-table tbody tr:hover {
+    background: var(--admin-hover, #fffcf8);
+}
+
+.domain-table tbody tr.is-highlighted {
+    background: var(--admin-accent-soft, #fff1e6);
+}
+
+.wp-domain-table .wp-domain-actions {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: var(--admin-surface, white);
+    box-shadow: -1px 0 0 var(--admin-border, #e5e5e5);
+}
+
+.wp-domain-table thead .wp-domain-actions {
+    z-index: 3;
+    background: var(--admin-raised, #fafafa);
+}
+
+.wp-domain-table tbody tr:hover .wp-domain-actions {
+    background: var(--admin-hover, #fffcf8);
+}
+
+.wp-domain-table tbody tr.is-highlighted .wp-domain-actions,
+.wp-domain-table tbody tr.is-highlighted:hover .wp-domain-actions {
+    background: var(--admin-accent-soft, #fff1e6);
+}
+
+.domain-row-tip {
+    display: inline-flex;
+}
+
+.domain-row-tooltip {
+    position: fixed;
+    z-index: 60;
+    transform: translate(-50%, calc(-100% - 8px));
+    max-width: calc(100vw - 1rem);
+    border: 1px solid var(--admin-border, #3f3f46);
+    border-radius: .5rem;
+    background: var(--color-ink, #1c1612);
+    padding: .5rem .75rem;
+    color: var(--admin-surface, #fff);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.25;
+    box-shadow: 0 4px 12px rgb(28 22 18 / 12%);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.domain-dialog {
+    padding: 0;
+    border: 1px solid var(--admin-border, #e5e5e5);
+    background: var(--admin-surface, white);
+    color: var(--color-ink);
+    box-shadow: 0 20px 80px #1c16121f;
+}
+
+.domain-dialog::backdrop {
+    background: var(--admin-backdrop, rgb(28 22 18 / 30%));
+}
+
+.domain-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(100%, 30rem);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-width: 0 0 0 1px;
+}
+
+.domain-drawer[open] {
+    animation: domain-drawer-enter 260ms ease-out;
+}
+
+.domain-drawer[open]::backdrop {
+    animation: domain-backdrop-enter 260ms ease-out;
+}
+
+.domain-drawer.is-closing {
+    animation: domain-drawer-exit 240ms ease-in forwards;
+}
+
+.domain-drawer.is-closing::backdrop {
+    animation: domain-backdrop-exit 240ms ease-in forwards;
+}
+
+.domain-confirmation {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 2rem), 27rem);
+    max-height: calc(100dvh - 2rem);
+    border-radius: .875rem;
+}
+
+.domain-error {
+    border: 1px solid var(--admin-danger-border, #fecaca);
+    border-radius: .5rem;
+    background: var(--admin-danger-soft, #fef2f2);
+    padding: .75rem;
+    color: var(--admin-danger, #991b1b);
+    font-size: .8125rem;
+    line-height: 1.5;
+}
+
+.domain-file {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--admin-border, #e5e5e5);
+    border-radius: .5rem;
+    background: var(--admin-surface, white);
+    padding: .75rem;
+    color: var(--color-ink);
+    font-size: .875rem;
+}
+
+.domain-import-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding: .125rem .5rem;
+    border: 1px solid var(--admin-border, #e5e5e5);
+    border-radius: .375rem;
+    background: var(--admin-raised, #fafafa);
+    color: var(--color-ink-soft);
+    font-size: .75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.domain-import-status[data-status="importing"] {
+    border-color: var(--admin-accent-border, #fed7aa);
+    background: var(--admin-accent-soft, #fff7ed);
+    color: var(--admin-accent, #9a3412);
+}
+
+.domain-import-status[data-status="success"] {
+    border-color: var(--admin-success-border, #bbf7d0);
+    background: var(--admin-success-soft, #f0fdf4);
+    color: var(--admin-success, #166534);
+}
+
+.domain-import-status[data-status="failed"] {
+    border-color: var(--admin-danger-border, #fecaca);
+    background: var(--admin-danger-soft, #fef2f2);
+    color: var(--admin-danger, #991b1b);
+}
+
+html:has(.domain-dialog[open]) {
+    overflow: hidden;
+}
+
+@media (max-width: 639px) {
+    .domain-drawer {
+        width: 100%;
+        border: 0;
+    }
+}
+
+@keyframes domain-drawer-enter {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes domain-drawer-exit {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes domain-backdrop-enter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes domain-backdrop-exit {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .domain-workspace *, .domain-workspace *::before, .domain-workspace *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+

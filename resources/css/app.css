@@ -1,0 +1,372 @@
+@import 'tailwindcss';
+@import './dashboard.css';
+@import './sidebar.css';
+@import './theme.css';
+@import './home.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js/dashboard';
+@source '../js/batches';
+
+@theme {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --ease-shell: cubic-bezier(0.4, 0, 0.2, 1);
+    --color-signal: #00baa7;
+    --color-logo: #ff4a17;
+    --color-paper: #f3eee6;
+    --color-mist: #f2f2f2;
+    --color-paper-deep: #e7dfd2;
+    --color-ink: #1c1612;
+    --color-ink-soft: #5c534c;
+    --color-rule: #d9cfc3;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.toast-host {
+    position: fixed;
+    z-index: 70;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.toast {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    width: 100%;
+    overflow: hidden;
+    padding: .875rem .75rem .875rem 1rem;
+    background: var(--admin-surface, #fff);
+    color: var(--admin-text, var(--color-ink));
+    box-shadow: 0 10px 28px rgb(28 22 18 / 10%), 0 1px 2px rgb(28 22 18 / 6%);
+    pointer-events: auto;
+}
+
+.toast-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--toast-line, var(--toast-ink, var(--admin-muted, #71717a)));
+}
+
+.toast-mark {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .625rem;
+    background: var(--toast-soft, var(--admin-raised, #f4f4f5));
+    color: var(--toast-ink, var(--admin-muted, #71717a));
+}
+
+.toast-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.toast-kicker {
+    margin: 0;
+    color: var(--toast-ink, var(--admin-muted, #71717a));
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.toast-message {
+    margin: .1875rem 0 0;
+    color: var(--admin-text, var(--color-ink));
+    font-size: .875rem;
+    font-weight: 400;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.toast-dismiss {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -.125rem 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: .5rem;
+    background: transparent;
+    color: var(--admin-muted, var(--color-ink-soft));
+    cursor: pointer;
+}
+
+.toast-dismiss:focus-visible {
+    outline: 2px solid var(--admin-focus, var(--color-logo));
+    outline-offset: 2px;
+}
+
+.toast-life {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--toast-line, var(--toast-ink, var(--admin-muted, #71717a)));
+    transform-origin: left center;
+    animation: toast-life var(--toast-life, 5s) linear forwards;
+}
+
+.toast.is-paused .toast-life {
+    animation-play-state: paused;
+}
+
+.toast[data-type='success'] {
+    --toast-ink: var(--admin-success, #0f766e);
+    --toast-soft: var(--admin-success-soft, #e7f6f2);
+    --toast-line: #14b8a6;
+}
+
+.toast[data-type='warning'] {
+    --toast-ink: var(--admin-warning, #a16207);
+    --toast-soft: var(--admin-warning-soft, #fffbeb);
+    --toast-line: #e0a106;
+}
+
+.toast[data-type='error'] {
+    --toast-ink: var(--admin-danger, #b91c1c);
+    --toast-soft: var(--admin-danger-soft, #fef2f2);
+    --toast-line: #e85d68;
+}
+
+@keyframes toast-life {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+@media (hover: hover) {
+    .toast-dismiss:hover {
+        background: var(--admin-hover, #f4f4f5);
+        color: var(--admin-text, var(--color-ink));
+    }
+}
+
+@media (min-width: 640px) {
+    .toast-host {
+        right: 1.5rem;
+        bottom: 1.5rem;
+        left: auto;
+        width: 22.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast-life {
+        display: none;
+    }
+}
+
+html[data-admin-theme][data-theme='dark'] .toast {
+    box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
+}
+
+html[data-admin-theme][data-theme='dark'] .toast[data-type='success'] {
+    --toast-line: #5eead4;
+}
+
+html[data-admin-theme][data-theme='dark'] .toast[data-type='warning'] {
+    --toast-line: #f6d077;
+}
+
+html[data-admin-theme][data-theme='dark'] .toast[data-type='error'] {
+    --toast-line: #fda4af;
+}
+
+.shell-navbar {
+    position: sticky;
+    top: .75rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: .75rem;
+    min-height: 4rem;
+    width: calc(100% - 3rem);
+    max-width: 112.5rem;
+    margin: .75rem auto 0;
+    padding: .5625rem .75rem;
+    border: 1px solid var(--admin-border, #e7e7eb);
+    border-radius: 1rem;
+    background: var(--admin-surface, #fff);
+    box-shadow: 0 2px 8px rgb(24 24 27 / 3%);
+    overflow: visible;
+}
+
+.shell-navbar .sidebar-header-toggle {
+    border: 1px solid var(--admin-border, #e7e7eb);
+    border-radius: .75rem;
+    background: var(--admin-raised, #fafafa);
+}
+
+.shell-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+    font-size: .875rem;
+    color: var(--admin-muted, #71717a);
+}
+
+.shell-breadcrumb-current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--admin-text, #27272a);
+}
+
+.shell-account-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .625rem;
+    min-height: 2.75rem;
+    padding: .375rem .625rem;
+    border: 1px solid var(--admin-border, #e7e7eb);
+    border-radius: .75rem;
+    background: var(--admin-raised, #fafafa);
+    color: var(--admin-text, #3f3f46);
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-shell), border-color 180ms var(--ease-shell);
+}
+
+.shell-account-trigger[aria-expanded="true"] {
+    border-color: var(--admin-accent-border, #f0c6b7);
+    background: var(--admin-accent-soft, #fff5ef);
+}
+
+.shell-account-avatar {
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: .5rem;
+    background: var(--admin-accent-soft, #fff0e8);
+    color: var(--admin-accent, #b63712);
+}
+
+.shell-account-name {
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .875rem;
+    font-weight: 500;
+}
+
+.shell-account-panel {
+    position: absolute;
+    top: calc(100% + .625rem);
+    right: 0;
+    z-index: 50;
+    width: 16rem;
+    max-width: calc(100vw - 3.5rem);
+    padding: .375rem;
+    border: 1px solid var(--admin-border, #e7e7eb);
+    border-radius: .875rem;
+    background: var(--admin-surface, #fff);
+    box-shadow: 0 12px 32px rgb(24 24 27 / 12%), 0 2px 8px rgb(24 24 27 / 4%);
+}
+
+.shell-account-details {
+    padding: .625rem .75rem .875rem;
+    margin-bottom: .375rem;
+    border-bottom: 1px solid var(--admin-border, #eeeef1);
+    overflow-wrap: anywhere;
+}
+
+.shell-account-action {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .625rem .75rem;
+    border-radius: .5rem;
+    color: var(--admin-text, #3f3f46);
+    font-size: .875rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shell-navbar :is(a, button):focus-visible {
+    outline: 2px solid var(--admin-focus, #c63e14);
+    outline-offset: 2px;
+}
+
+.shell-content {
+    min-width: 0;
+    width: 100%;
+    max-width: 115.5rem;
+    margin-inline: auto;
+    padding: 1.5rem;
+}
+
+.shell-footer {
+    width: calc(100% - 3rem);
+    max-width: 112.5rem;
+    margin: 0 auto;
+    padding: .25rem 0 1.25rem;
+    color: var(--admin-muted, #71717a);
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+@media (hover: hover) {
+    .shell-account-trigger:hover,
+    .shell-account-action:hover,
+    .shell-navbar .sidebar-header-toggle:hover {
+        background: var(--admin-raised, #f4f4f5);
+    }
+
+    .shell-breadcrumb a:hover {
+        color: var(--admin-text, #27272a);
+    }
+}
+
+@media (max-width: 639px) {
+    .shell-navbar {
+        width: calc(100% - 2rem);
+        gap: .5rem;
+        padding-inline: .5rem;
+    }
+
+    .shell-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .shell-footer {
+        width: calc(100% - 2rem);
+    }
+
+    .shell-account-name {
+        display: none;
+    }
+}
+

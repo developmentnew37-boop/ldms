@@ -1,0 +1,110 @@
+@custom-variant dark (&:where(html[data-admin-theme][data-theme='dark'], html[data-admin-theme][data-theme='dark'] *));
+
+@theme inline {
+    --color-surface: var(--admin-surface, #fff);
+    --color-raised: var(--admin-raised, #fafafa);
+    --color-content: var(--admin-text, #27272a);
+    --color-muted: var(--admin-muted, #71717a);
+    --color-edge: var(--admin-border, #e5e5e5);
+    --color-accent: var(--admin-accent, #c63e14);
+    --color-accent-soft: var(--admin-accent-soft, #fff5ef);
+    --color-accent-edge: var(--admin-accent-border, #fed7aa);
+    --color-success: var(--admin-success, #0f766e);
+    --color-success-soft: var(--admin-success-soft, #effaf7);
+    --color-success-edge: var(--admin-success-border, #bbf7d0);
+    --color-danger: var(--admin-danger, #b91c1c);
+    --color-danger-soft: var(--admin-danger-soft, #fef2f2);
+    --color-danger-edge: var(--admin-danger-border, #fecaca);
+    --color-warning: var(--admin-warning, #a16207);
+    --color-warning-soft: var(--admin-warning-soft, #fffbeb);
+    --color-warning-edge: var(--admin-warning-border, #fde68a);
+}
+
+html[data-admin-theme][data-theme='dark'] {
+    --admin-page: #121416;
+    --admin-surface: #1b1e22;
+    --admin-raised: #24282e;
+    --admin-hover: #2d3239;
+    --admin-border: #363c44;
+    --admin-text: #f4f4f5;
+    --admin-muted: #b0b7c2;
+    --admin-track: #4d5662;
+    --admin-accent: #ff956f;
+    --admin-accent-soft: #38271f;
+    --admin-accent-border: #80513b;
+    --admin-focus: #ff956f;
+    --admin-success: #6ee7c1;
+    --admin-success-soft: #15352e;
+    --admin-success-border: #30715c;
+    --admin-danger: #fda4af;
+    --admin-danger-soft: #3b232b;
+    --admin-danger-border: #874450;
+    --admin-warning: #f6d077;
+    --admin-warning-soft: #362e1e;
+    --admin-warning-border: #7c6631;
+    --admin-backdrop: rgb(0 0 0 / 65%);
+    --color-ink: var(--admin-text);
+    --color-ink-soft: var(--admin-muted);
+    --color-rule: var(--admin-border);
+    background: var(--admin-page);
+}
+
+html[data-admin-theme][data-theme='dark'] .dashboard-shell {
+    background: var(--admin-page);
+    color: var(--admin-text);
+}
+
+html[data-admin-theme][data-theme='dark'] .dashboard-overview {
+    --chart-success: #2dd4bf;
+    --chart-pending: #ff956f;
+    --chart-failed: #fb7185;
+}
+
+html[data-admin-theme][data-theme='dark'] .sidebar-brand-mark {
+    box-shadow: none;
+}
+
+.theme-options {
+    min-width: 0;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 2.75rem;
+    margin-top: .25rem;
+    padding: .625rem .75rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    color: var(--admin-text, #3f3f46);
+    font-size: .875rem;
+    cursor: pointer;
+}
+
+.theme-option:hover {
+    background: var(--admin-hover, #f4f4f5);
+}
+
+.theme-option:has(:checked) {
+    background: var(--admin-accent-soft, #fff5ef);
+    border-color: var(--admin-accent-border, #f0c6b7);
+    color: var(--admin-accent, #b63712);
+}
+
+.theme-option input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--admin-accent, #c63e14);
+}
+
+.theme-option:has(:focus-visible) {
+    outline: 2px solid var(--admin-focus, #c63e14);
+    outline-offset: -2px;
+}
+
+/* The theme panel is before the account button, so it must fit to its left on phones. */
+#theme-panel {
+    width: 13rem;
+    max-width: calc(100vw - 7.5rem);
+}

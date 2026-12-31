@@ -1,0 +1,106 @@
+.dashboard-overview {
+    --chart-success: #0d9488;
+    --chart-pending: #ff784f;
+    --chart-failed: #ef7373;
+    --chart-grid: var(--admin-border, #ececec);
+    --chart-muted: var(--admin-muted, #737373);
+    --chart-ink: var(--admin-text, #1c1612);
+}
+
+.dashboard-overview .overview-control {
+    min-height: 36px;
+    border: 1px solid var(--admin-border, #e5e5e5);
+    border-radius: 7px;
+    background-color: var(--admin-surface, #fff);
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--admin-text, #404040);
+    transition: border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+
+.dashboard-overview .overview-control.pl-9 { padding-left: 36px; }
+.dashboard-overview .overview-control.pr-9 { padding-right: 36px; }
+.dashboard-overview .overview-control:focus-visible,
+.dashboard-overview .overview-sort:focus-visible {
+    outline: 2px solid var(--admin-focus, #ff4a17);
+    outline-offset: 3px;
+}
+.dashboard-overview button.overview-control:not(:disabled):hover { background: var(--admin-raised, #fafafa); }
+.dashboard-overview .overview-control:disabled { opacity: 0.4; cursor: not-allowed; }
+.dashboard-overview .overview-select-wrap { position: relative; display: block; }
+.dashboard-overview button, .dashboard-overview select { cursor: pointer; }
+
+.dashboard-overview .overview-metric-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--admin-accent-soft, #fff4ed);
+    color: var(--admin-accent, #dc4b22);
+}
+.dashboard-overview .overview-metric-icon[data-metric='successful'],
+.dashboard-overview .overview-metric-icon[data-metric='rate'] { background: var(--admin-success-soft, #effaf7); color: var(--admin-success, #0f766e); }
+.dashboard-overview .overview-metric-icon[data-metric='failed'] { background: var(--admin-danger-soft, #fff1f2); color: var(--admin-danger, #dc626c); }
+
+.dashboard-overview .overview-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    color: var(--admin-muted, #737373);
+    background: var(--admin-raised, #f5f5f5);
+}
+.dashboard-overview .overview-status[data-status='Completed'],
+.dashboard-overview .overview-activity-marker[data-status='Completed'] { color: var(--admin-success, #0f766e); background: var(--admin-success-soft, #eaf7f3); }
+.dashboard-overview .overview-status[data-status='Completed with failures'],
+.dashboard-overview .overview-activity-marker[data-status='Completed with failures'] { color: var(--admin-warning, #a16207); background: var(--admin-warning-soft, #fef8e7); }
+.dashboard-overview .overview-status[data-status='Processing'],
+.dashboard-overview .overview-activity-marker[data-status='Processing'],
+.dashboard-overview .overview-status[data-status='Paused'],
+.dashboard-overview .overview-activity-marker[data-status='Paused'],
+.dashboard-overview .overview-status[data-status='Removing domains'],
+.dashboard-overview .overview-activity-marker[data-status='Removing domains'],
+.dashboard-overview .overview-status[data-status='Remote wipe'],
+.dashboard-overview .overview-activity-marker[data-status='Remote wipe'],
+.dashboard-overview .overview-status[data-status='Removing links'],
+.dashboard-overview .overview-activity-marker[data-status='Removing links'] { color: var(--admin-accent, #b54708); background: var(--admin-accent-soft, #fff3e8); }
+.dashboard-overview .overview-status[data-status='Failed'],
+.dashboard-overview .overview-activity-marker[data-status='Failed'],
+.dashboard-overview .overview-status[data-status='Domain removal failed'],
+.dashboard-overview .overview-activity-marker[data-status='Domain removal failed'],
+.dashboard-overview .overview-status[data-status='Remote wipe failed'],
+.dashboard-overview .overview-activity-marker[data-status='Remote wipe failed'],
+.dashboard-overview .overview-status[data-status='Link removal failed'],
+.dashboard-overview .overview-activity-marker[data-status='Link removal failed'] { color: var(--admin-danger, #b93843); background: var(--admin-danger-soft, #fff0f1); }
+.dashboard-overview .overview-activity-marker[data-status='Queued'],
+.dashboard-overview .overview-status[data-status='Queued'] { color: var(--admin-muted, #737373); background: var(--admin-raised, #f5f5f5); }
+.dashboard-overview .overview-progress { background: #ff784f; transition: width 400ms ease-out; }
+.dashboard-overview .overview-progress[data-status='Completed'] { background: #39a99b; }
+.dashboard-overview .overview-progress[data-status='Failed'],
+.dashboard-overview .overview-progress[data-status='Domain removal failed'],
+.dashboard-overview .overview-progress[data-status='Remote wipe failed'],
+.dashboard-overview .overview-progress[data-status='Link removal failed'] { background: #ef7373; }
+.dashboard-overview .overview-activity li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    bottom: -6px;
+    left: 13px;
+    width: 1px;
+    background: var(--admin-border, #eeeeee);
+}
+.dashboard-overview [data-slot='chart'] svg { stroke-width: 1; overflow: visible; }
+.dashboard-overview [data-slot='chart'] .recharts-wrapper:focus-visible { outline: 2px solid var(--admin-focus, #ff4a17); outline-offset: 3px; border-radius: 6px; }
+.dashboard-overview [data-slot='chart'] .recharts-tooltip-wrapper { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-overview .overview-progress { transition: none; }
+}

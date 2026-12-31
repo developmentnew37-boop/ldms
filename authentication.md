@@ -1,0 +1,49 @@
+# Authentication files
+
+- `app/Auth/PendingLogin.php`
+- `app/Http/AuthResponse.php`
+-  Controller Files
+- `app/Http/Controllers/Auth/EmailVerificationController.php`
+- `app/Http/Controllers/Auth/LoginController.php`
+- `app/Http/Controllers/Auth/LogoutController.php`
+- `app/Http/Controllers/Auth/NewPasswordController.php`
+- `app/Http/Controllers/Auth/OtpController.php`
+-  Middleware Files 
+- `app/Http/Middleware/EnsureConfirmedLogin.php`
+- `app/Http/Middleware/RedirectAuthenticated.php`
+- `app/Http/Middleware/RequirePendingOtp.php`
+- `app/Http/Middleware/RequirePendingVerification.php`
+-  Mail files
+- `app/Mail/ConfirmEmail.php`
+- `app/Mail/LoginOtp.php`
+- `app/Models/User.php`
+-  Auth settings
+- `bootstrap/app.php`
+-  database files and user factory and seeder
+- `database/factories/UserFactory.php`
+- `database/migrations/0001_01_01_000000_create_users_table.php`
+- `database/migrations/2026_11_04_153104_create_groups_table.php`
+- `database/migrations/2026_11_05_111433_create_imports_table.php`
+- `database/migrations/2026_11_05_112345_create_batches_table.php`
+- `database/migrations/2026_11_05_113820_create_links_table.php`
+- `database/migrations/2026_11_05_113900_create_batch_domains_table.php`
+- `database/seeders/DatabaseSeeder.php`
+- `phpunit.xml`
+-  js file
+- `resources/js/app.js`
+- `resources/views/auth/confirm-email.blade.php`
+- `resources/views/auth/forgot-password.blade.php`
+- `resources/views/auth/link-invalid.blade.php`
+- `resources/views/auth/login.blade.php`
+- `resources/views/auth/otp.blade.php`
+- `resources/views/auth/reset-password.blade.php`
+- `resources/views/auth/verify-email.blade.php`
+- `resources/views/components/auth/button.blade.php`
+- `resources/views/components/auth/field.blade.php`
+- `resources/views/components/auth/shell.blade.php`
+- `resources/views/components/dashboard/navbar.blade.php`
+- `resources/views/mail/confirm-email.blade.php`
+- `resources/views/mail/login-otp.blade.php`
+- `routes/web.php`
+- `tests/Feature/AdminDashboardTest.php`
+- `tests/Feature/AuthenticationTest.php`
